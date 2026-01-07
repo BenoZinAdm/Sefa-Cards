@@ -2,32 +2,43 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>App Analista SEFA-PA</title>
     <style>
-        body { font-family: sans-serif; background: #f0f0f0; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-        .menu { display: grid; gap: 10px; width: 100%; max-width: 400px; }
-        button { padding: 15px; cursor: pointer; border-radius: 8px; border: 1px solid #ccc; background: white; font-size: 1rem; text-align: left; }
-        button:hover { background: #e0e0e0; }
-        .card-area { display: none; width: 100%; max-width: 400px; text-align: center; }
-        .card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); min-height: 200px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; border: 2px solid #004b23; }
-        .back-btn { background: #333; color: white; margin-bottom: 20px; width: 100%; max-width: 400px; text-align: center; }
+        :root { --primary: #004b23; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 450px; }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 10px; }
+        .breadcrumb { font-size: 0.8rem; color: #666; margin-bottom: 15px; text-align: center; }
+        .menu { display: grid; gap: 10px; }
+        button { padding: 18px; border: none; border-radius: 10px; background: white; color: #333; cursor: pointer; font-size: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; font-weight: 500; border-left: 5px solid var(--primary); }
+        button:hover { background: #f0f0f0; }
+        .btn-back { background: #333; color: white; border: none; width: 100%; margin-bottom: 15px; text-align: center; border-left: none; }
+        .card-area { display: none; text-align: center; }
+        .card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); min-height: 200px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; cursor: pointer; border: 2px solid var(--primary); margin-bottom: 20px; }
+        .controls { display: flex; gap: 10px; }
+        .controls button { flex: 1; text-align: center; border-left: none; background: var(--primary); color: white; }
     </style>
 </head>
 <body>
 
-    <h2 id="titulo">SEFA-PA: Analista</h2>
-    <button id="btnBack" class="back-btn" style="display:none" onclick="goBack()">⬅ Voltar</button>
+<div class="container">
+    <h2 id="titulo">SEFA-PA</h2>
+    <div class="breadcrumb" id="path">Início</div>
+    
+    <button id="btnBack" class="btn-back" style="display:none" onclick="goBack()">⬅ Voltar</button>
     
     <div id="menu" class="menu"></div>
 
     <div id="cardArea" class="card-area">
         <div class="card" id="flashcard" onclick="flip()">Clique para ver a resposta</div>
-        <div style="margin-top:20px; display:flex; gap:10px;">
-            <button onclick="prev()" style="flex:1; text-align:center">Anterior</button>
-            <button onclick="next()" style="flex:1; text-align:center">Próximo</button>
+        <div class="controls">
+            <button onclick="prev()">Anterior</button>
+            <button onclick="next()">Próximo</button>
         </div>
-        <p id="contador"></p>
+        <p id="contador" style="margin-top:15px; color:#666"></p>
     </div>
+</div>
 
 <script>
     const edital = {
@@ -36,31 +47,22 @@
             especificos: {
                 title: "🔥 CONHECIMENTOS ESPECÍFICOS",
                 sub: {
-                    d9: { title: "D9 - Direito Tributário II", cards: [{q:"Teste D9", a:"Resposta D9"}] },
-                    d10: { title: "D10 - Legislação PA", cards: [{q:"Teste D10", a:"Resposta D10"}] },
-                    d11: { title: "D11 - Fluência em Dados", cards: [{q: "O que é um dado estruturado?", a: "Dados com formato fixo e organizado, como tabelas SQL."},
-{q: "Qual a diferença entre Dado e Informação?", a: "Dado é o elemento bruto; Informação é o dado processado com significado."},
-{q: "O que é Metadado?", a: "Dados sobre os próprios dados (ex: autor, data de criação)."},
-{q: "O que significa ETL?", a: "Extract, Transform, Load (Extrair, Transformar e Carregar)."},
-{q: "O que é SQL?", a: "Linguagem padrão para gerenciar bancos de dados relacionais."},
-{q: "O que é NoSQL?", a: "Bancos de dados não relacionais, usados para grandes volumes e dados flexíveis."},
-{q: "O que é a LGPD?", a: "Lei Geral de Proteção de Dados (Lei 13.709/2018)."},
-{q: "Na LGPD, o que é um dado sensível?", a: "Dados sobre origem racial, religião, opinião política, saúde ou vida sexual."},
-{q: "O que é o Princípio da Finalidade na LGPD?", a: "O tratamento de dados deve ter propósitos legítimos e específicos informados ao titular."},
-{q: "Quem é o DPO (Encarregado) na LGPD?", a: "Pessoa que faz a ponte entre a empresa, os titulares e a ANPD."}] }
+                    d9: { title: "D9 - Direito Tributário II", sub: {} },
+                    d10: { title: "D10 - Legislação PA", sub: {} },
+                    d11: { title: "D11 - Fluência em Dados", sub: {} }
                 }
             },
             gerais: {
                 title: "📚 CONHECIMENTOS GERAIS",
                 sub: {
-                    d1: { title: "D1 - Português", cards: [{q:"Teste D1", a:"Resposta D1"}] },
-                    d2: { title: "D2 - Mat./RLM", cards: [] },
-                    d3: { title: "D3 - Adm. Pública", cards: [] },
-                    d4: { title: "D4 - Dir. Administrativo", cards: [] },
-                    d5: { title: "D5 - Noções de TI", cards: [] },
-                    d6: { title: "D6 - Dir. Constitucional", cards: [] },
-                    d7: { title: "D7 - Dir. Tributário Geral", cards: [] },
-                    d8: { title: "D8 - Contabilidade Geral", cards: [] }
+                    d1: { title: "D1 - Português", sub: {} },
+                    d2: { title: "D2 - Mat./RLM", sub: {} },
+                    d3: { title: "D3 - Adm. Pública/Ética", sub: {} },
+                    d4: { title: "D4 - Dir. Administrativo", sub: {} },
+                    d5: { title: "D5 - Noções de TI", sub: {} },
+                    d6: { title: "D6 - Dir. Constitucional", sub: {} },
+                    d7: { title: "D7 - Dir. Tributário Geral", sub: {} },
+                    d8: { title: "D8 - Contabilidade Geral", sub: {} }
                 }
             }
         }
@@ -80,8 +82,9 @@
         ca.style.display = "none";
         bb.style.display = hist.length > 0 ? "block" : "none";
         document.getElementById('titulo').innerText = current.title;
+        document.getElementById('path').innerText = hist.map(h => h.title).join(" > ") + (hist.length > 0 ? " > " + current.title : "Início");
 
-        if (current.sub) {
+        if (current.sub && Object.keys(current.sub).length > 0) {
             Object.keys(current.sub).forEach(k => {
                 const item = current.sub[k];
                 const b = document.createElement('button');
@@ -89,18 +92,23 @@
                 b.onclick = () => { hist.push(current); current = item; render(); };
                 m.appendChild(b);
             });
-        } else {
+        } else if (current.cards) {
             ca.style.display = "block";
             cards = current.cards;
             idx = 0;
             show();
+        } else {
+            const p = document.createElement('p');
+            p.innerText = "Esta gaveta está vazia. Adicione bolsas ou cards!";
+            p.style.textAlign = "center";
+            m.appendChild(p);
         }
     }
 
     function show() {
         showingAns = false;
         document.getElementById('flashcard').innerText = cards[idx].q;
-        document.getElementById('contador').innerText = (idx + 1) + " / " + cards.length;
+        document.getElementById('contador').innerText = `Card ${idx + 1} de ${cards.length}`;
     }
 
     function flip() {
